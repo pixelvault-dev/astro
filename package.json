@@ -1,0 +1,77 @@
+{
+  "name": "@pixelvault-dev/astro",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Official Astro integration for PixelVault — responsive <PixelVaultImage> component, custom Astro Image Service, URL transform builder, and Content Layer loader.",
+  "keywords": [
+    "astro",
+    "astro-integration",
+    "astro-component",
+    "astro-loader",
+    "image",
+    "cdn",
+    "image-optimization",
+    "pixelvault"
+  ],
+  "homepage": "https://pixelvault.dev/docs/astro/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pixelvault-dev/astro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pixelvault-dev/astro/issues"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./image-service": {
+      "types": "./dist/image-service.d.ts",
+      "import": "./dist/image-service.js",
+      "default": "./dist/image-service.js"
+    },
+    "./loader": {
+      "types": "./dist/loader.d.ts",
+      "import": "./dist/loader.js",
+      "default": "./dist/loader.js"
+    },
+    "./PixelVaultImage.astro": "./dist/components/PixelVaultImage.astro",
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js",
+      "default": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "copy-components": "node -e \"const fs=require('fs');fs.mkdirSync('dist/components',{recursive:true});for(const f of fs.readdirSync('src/components'))fs.copyFileSync('src/components/'+f,'dist/components/'+f)\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json && npm run copy-components",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "astro": ">=5.0.0"
+  },
+  "devDependencies": {
+    "astro": "^6.0.4",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.4"
+  }
+}

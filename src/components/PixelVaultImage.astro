@@ -1,0 +1,156 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+  buildPixelVaultSrcSet,
+  buildPixelVaultUrl,
+  type PixelVaultTransformOptions,
+} from "../url.js";
+
+export interface Props
+  extends Omit<HTMLAttributes<"img">, "src" | "width" | "height" | "alt">,
+    PixelVaultTransformOptions {
+  /** PixelVault CDN image URL (canonical `img.pixelvault.dev` or a custom domain). */
+  src: string;
+  /** Accessible alt text (required; pass `""` for decorative images). */
+  alt: string;
+  /** Display width attribute (also used as transform `w` when `size` is not set). */
+  width?: number;
+  /** Display height attribute (also used as transform `h` when `size` is not set). */
+  height?: number;
+  /**
+   * Responsive widths in pixels for generating `srcset`.
+   * Snapped and deduplicated against PixelVault's dimension whitelist.
+   */
+  widths?: number[];
+  /**
+   * Generate a responsive `srcset` automatically.
+   * Defaults to `true` whenever `widths` or `sizes` is provided.
+   */
+  responsive?: boolean;
+  /** Mark as above-the-fold LCP image (`loading="eager"`, `decoding="sync"`, `fetchpriority="high"`). */
+  priority?: boolean;
+  /** Snap `width`/`height` up to PixelVault's discrete whitelist. Defaults to `true`. */
+  snapDimensions?: boolean;
+  /** Emit only `?size=<preset>` transforms (for `strict_transforms` projects). Defaults to `false`. */
+  strictPresets?: boolean;
+}
+
+const {
+  src,
+  alt,
+  size,
+  width,
+  height,
+  fit,
+  format = "auto",
+  quality,
+  dpr,
+  trim,
+  anim,
+  metadata,
+  segment,
+  background,
+  gravity,
+  zoom,
+  blur,
+  sharpen,
+  rotate,
+  flip,
+  brightness,
+  contrast,
+  saturation,
+  tile,
+  watermark,
+  watermarkPos,
+  watermarkOpacity,
+  watermarkWidth,
+  text,
+  textColor,
+  textSize,
+  textPos,
+  textOpacity,
+  widths,
+  sizes,
+  responsive,
+  priority = false,
+  snapDimensions = true,
+  strictPresets = false,
+  loading,
+  decoding,
+  fetchpriority,
+  ...rest
+} = Astro.props;
+
+const isBoxFit =
+  fit === "cover" || fit === "crop" || fit === "contain" || fit === "pad";
+
+const transforms: PixelVaultTransformOptions = {
+  size,
+  width,
+  // Only forward `height` to the CDN transform when boxing/cropping or when
+  // `width` is omitted — otherwise `width` + `height` are preserved as HTML
+  // attributes for CLS while `?w=` scales proportionally without independent snapping.
+  height: isBoxFit || width === undefined ? height : undefined,
+  fit,
+  format,
+  quality,
+  dpr,
+  trim,
+  anim,
+  metadata,
+  segment,
+  background,
+  gravity,
+  zoom,
+  blur,
+  sharpen,
+  rotate,
+  flip,
+  brightness,
+  contrast,
+  saturation,
+  tile,
+  watermark,
+  watermarkPos,
+  watermarkOpacity,
+  watermarkWidth,
+  text,
+  textColor,
+  textSize,
+  textPos,
+  textOpacity,
+};
+
+const resolvedSrc = buildPixelVaultUrl(src, transforms, {
+  snapDimensions,
+  strictPresets,
+});
+
+const shouldBuildSrcSet =
+  responsive ?? Boolean((widths && widths.length > 0) || sizes);
+
+const resolvedSrcSet = shouldBuildSrcSet
+  ? buildPixelVaultSrcSet(src, transforms, {
+      widths,
+      snapDimensions,
+      strictPresets,
+    })
+  : undefined;
+
+const resolvedLoading = loading ?? (priority ? "eager" : "lazy");
+const resolvedDecoding = decoding ?? (priority ? "sync" : "async");
+const resolvedFetchPriority = fetchpriority ?? (priority ? "high" : undefined);
+---
+
+<img
+  src={resolvedSrc}
+  srcset={resolvedSrcSet}
+  sizes={resolvedSrcSet ? sizes : undefined}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={resolvedLoading}
+  decoding={resolvedDecoding}
+  fetchpriority={resolvedFetchPriority}
+  {...rest}
+/>
