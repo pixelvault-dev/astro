@@ -2,6 +2,11 @@
 
 All notable changes to `@pixelvault-dev/astro` are documented in this file.
 
+## 0.1.1 — 2026-12-04
+
+- Update package metadata: set `homepage` to `https://pixelvault.dev/docs/astro/`, point `repository` and `bugs` to `pixelvault-dev/astro`.
+- Add `@types/node` to `devDependencies` for standalone builds.
+
 ## 0.1.0 — 2026-11-27
 
 Initial public release:

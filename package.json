@@ -1,6 +1,6 @@
 {
   "name": "@pixelvault-dev/astro",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "license": "MIT",
   "description": "Official Astro integration for PixelVault — responsive <PixelVaultImage> component, custom Astro Image Service, URL transform builder, and Content Layer loader.",
