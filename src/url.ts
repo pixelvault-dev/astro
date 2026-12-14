@@ -82,7 +82,10 @@ export interface PixelVaultTransformOptions {
   metadata?: PixelVaultMetadata;
   /** AI background removal (`"foreground"`). */
   segment?: "foreground";
-  /** Background fill color (hex, `rgb()`/`rgba()`, or CSS color name) for `segment` or `fit="pad"`. */
+  /**
+   * Background fill color (hex, `rgb()`/`rgba()`, or CSS color name) for `segment` or `fit="pad"`.
+   * `"blur"` (with `fit="pad"`, `width` and `height`) fills the padding with a blurred copy of the image.
+   */
   background?: string;
   /** Crop anchor when `fit` is `"cover"` or `"crop"`. */
   gravity?: PixelVaultGravity;
