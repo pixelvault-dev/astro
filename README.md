@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@pixelvault-dev/astro)](https://www.npmjs.com/package/@pixelvault-dev/astro)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Official Astro integration for [PixelVault](https://pixelvault.dev):
+Official Astro integration for [PixelVault](https://pixelvault.dev), the [image hosting API](https://pixelvault.dev/image-hosting-api/) for developers and AI agents:
 
 1. **`<PixelVaultImage />`** — typed Astro component with responsive `srcset` aligned to PixelVault's dimension whitelist and full support for all edge transforms (`size` presets, `segment`, `gravity="face"`, effects, watermarks, text overlays).
 2. **Astro Image Service (`ExternalImageService`)** — lets Astro's built-in `<Image />`, `<Picture />`, and `getImage()` offload resizing and AVIF/WebP negotiation to `img.pixelvault.dev` (or your custom domain) with zero build-time Sharp processing.
